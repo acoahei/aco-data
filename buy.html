@@ -34,6 +34,9 @@
   .backlink { display:inline-block; margin-top:30px; color:#8a8f98; font-size:13px; text-decoration:none; }
   .note { font-size:12.5px; color:#8a8f98; line-height:1.75; margin-top:12px; }
   footer { color:#555b63; font-size:12px; margin-top:44px; line-height:1.9; }
+  /* 产出测算器 */
+  .calcIn { width:100%; background:#0d0d0d; border:1px solid #262626; border-radius:6px; padding:13px 14px; font-size:16px; color:#fff; outline:none; margin-top:12px; }
+  .calcIn:focus { border-color:#A4D233; }
   /* 付款步 */
   #payView { display:none; }
   .qty { display:flex; align-items:center; gap:18px; padding:14px 0; border-bottom:1px solid #1a1a1a; }
@@ -68,6 +71,18 @@
     </div>
     <img class="hero" src="assets/miner-lineup.png" alt="ACO 矿机" style="margin-top:14px">
     <div class="pad">
+      <div class="sec" style="margin-top:34px">产出测算器</div>
+      <div class="note" style="margin-top:6px">选一档、填成交日的锚价（24 小时均价），马上算出这台矿机定产多少。定产在成交当天定下、锁死一年；锚价低于发行价 0.05 时系数按 1 算，破发不增产。</div>
+      <div class="pills" id="calcTiers" style="margin-top:16px">
+        <button data-ct="partner" class="on">合伙人</button>
+        <button data-ct="super">超级</button>
+        <button data-ct="founder">创始</button>
+      </div>
+      <label style="display:block;font-size:13px;color:#b9bec6;margin-top:18px;font-weight:600;letter-spacing:1px">锚价（U）</label>
+      <input class="calcIn" id="calcAnchor" type="number" step="0.01" min="0" value="0.05">
+      <div class="row"><span class="k">定产系数</span><span class="v" id="calcCoef">1</span></div>
+      <div class="row"><span class="k">定产年产</span><span class="v" id="calcYear"></span></div>
+      <div class="row"><span class="k">定产日产</span><span class="v" id="calcDay"></span></div>
 
       <div class="tier">
         <img class="timg" src="assets/miner-partner.png" alt="合伙人矿机">
@@ -229,6 +244,26 @@ document.querySelectorAll("#curPills button").forEach(b =>
     document.querySelectorAll("#curPills button").forEach(x => x.classList.toggle("on", x === b));
     refreshSummary();
   }));
+/* 产出测算器 */
+const CALC_BASE = { partner: 4000, super: 40181, founder: 200985 };
+let calcTier = "partner";
+function runCalc(){
+  let anchor = parseFloat($("calcAnchor").value);
+  if(!(anchor > 0)) anchor = 0.05;
+  const coef = Math.min(1, 0.05 / anchor);
+  const yr = CALC_BASE[calcTier] * coef;
+  $("calcCoef").textContent = coef.toFixed(4).replace(/0+$/,"").replace(/\.$/,"");
+  $("calcYear").innerHTML = "≈" + fmt(Math.round(yr)) + "<small>ACO</small>";
+  $("calcDay").innerHTML = "≈" + (yr / 365).toFixed(2) + "<small>ACO</small>";
+}
+document.querySelectorAll("#calcTiers button").forEach(b =>
+  b.addEventListener("click", () => {
+    calcTier = b.dataset.ct;
+    document.querySelectorAll("#calcTiers button").forEach(x => x.classList.toggle("on", x === b));
+    runCalc();
+  }));
+$("calcAnchor").addEventListener("input", runCalc);
+runCalc();
 $("submitBtn").addEventListener("click", () => {
   const msg = $("submitMsg");
   msg.style.display = "block";

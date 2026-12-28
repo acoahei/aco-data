@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ACO矿机 · 规则说明</title>
+<meta property="og:title" content="ACO矿机 · 规则说明">
+<meta property="og:description" content="矿机定产、团队奖励、回购、质押与排行榜规则，一次讲清">
+<meta property="og:image" content="https://acoahei.github.io/aco-data/assets/ACO_Miner_05_Cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#000; color:#fff; min-height:100vh; }
+  .wrap { max-width:560px; margin:0 auto; padding:26px 22px 80px; }
+  .logo { height:30px; width:auto; display:block; }
+  h1 { font-size:38px; font-weight:800; letter-spacing:2px; margin-top:44px; }
+  .sub { margin-top:12px; font-size:13.5px; color:#8a8f98; line-height:1.8; }
+  .sec { font-size:24px; font-weight:800; letter-spacing:1.5px; margin:54px 0 6px; }
+  .txt { font-size:15px; color:#dfe3e8; line-height:1.95; }
+  .txt p { margin-top:10px; }
+  .txt b { color:#fff; }
+  .txt .green { color:#A4D233; }
+  .rule { padding:14px 0; border-bottom:1px solid #1a1a1a; display:flex; justify-content:space-between; gap:18px; align-items:baseline; }
+  .rule .k { font-size:13.5px; color:#8a8f98; flex:none; letter-spacing:.5px; }
+  .rule .v { font-size:14.5px; color:#fff; text-align:right; line-height:1.7; }
+  .qa { padding:16px 0; border-bottom:1px solid #1a1a1a; }
+  .qa .q { font-size:16px; font-weight:700; }
+  .qa .a { margin-top:7px; font-size:14.5px; color:#b9bec6; line-height:1.85; }
+  .backlink { display:inline-block; margin-top:60px; color:#8a8f98; font-size:13px; text-decoration:none; }
+  footer { color:#555b63; font-size:12px; margin-top:50px; line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="ACO">
+  <h1>规则说明</h1>
+  <div class="sub">矿机定产、团队奖励、回购、质押与排行榜规则，一次讲清</div>
+
+  <div class="sec">一、矿机三档与定产</div>
+  <div class="rule"><span class="k">合伙人矿机</span><span class="v">199 U · 年产 4,000 ACO</span></div>
+  <div class="rule"><span class="k">超级矿机</span><span class="v">1,999 U · 年产 ≈40,181 ACO</span></div>
+  <div class="rule"><span class="k">创始矿机</span><span class="v">9,999 U · 年产 ≈200,985 ACO</span></div>
+  <div class="txt">
+    <p>三档价格<b>永久不变</b>，不随币价涨跌改价。上面是按发行价锚价 0.05 时的基础年产。</p>
+    <p><b>定产规则：</b>每台矿机在<b>成交当天</b>定产。看成交当天的 24 小时均价（TWAP，叫「锚价」），系数 = 0.05 ÷ 锚价，最高按 1 算；定产年产 = 基础年产 × 系数。</p>
+    <p>锚价 0.05 → 系数 1 → 合伙人年产 4,000 颗<br>
+    锚价 0.10 → 系数 0.5 → 合伙人年产 2,000 颗<br>
+    锚价 0.20 → 系数 0.25 → 合伙人年产 1,000 颗<br>
+    锚价低于 0.05（破发）→ 系数按 1 算，<b>不增产</b></p>
+    <p><b>定产后锁死一年：</b>买入后这一年里每天产出不变，不随币价波动。定产用 24 小时均价、不用瞬时价，就是防止有人砸盘或拉盘影响定产。</p>
+    <p><b>矿机有效期 1 年：</b>到期停止产出；重新购买按新成交日的锚价重新定产。</p>
+  </div>
+
+  <div class="sec">二、币价与池子</div>
+  <div class="rule"><span class="k">发行价</span><span class="v">0.05 U</span></div>
+  <div class="rule"><span class="k">初始池子</span><span class="v">50 万 USDT + 1,000 万 ACO</span></div>
+  <div class="rule"><span class="k">总量</span><span class="v">10 亿颗封顶，挖矿逐步释放，不预挖</span></div>
+  <div class="rule"><span class="k">减产</span><span class="v">每两年减产一次（释放速度减半）</span></div>
+  <div class="txt"><p>币价由池子里的买卖供需决定：买的人多就涨，卖的人多就跌。</p></div>
+
+  <div class="sec">三、价格相关规则</div>
+  <div class="txt">
+    <p><b>回购：</b>每笔矿机销售，先扣 15% 推荐销售奖励，剩下的利润里拿 <span class="green">40%</span>（约合销售额的 34%）用于从池子里回购 ACO。卖得越多，回购越多，等于持续给市场增加买盘。</p>
+    <p><b>1 亿团队奖励池：</b>项目方额外拿出 1 亿颗 ACO 做团队奖励池，分 11 个月平均释放（线性释放）。<b>币价低于发行价 0.05 时暂停释放</b>，回到 0.05 以上才恢复——跌的时候不往外放新币，减少卖压；价格在 0.05 上方时释放照常，节奏是写死的规则，不人为干预。</p>
+    <p><b>矿工产出可自由卖出，不锁仓；项目方不做市、不拉盘。</b></p>
+    <p>一句话讲清：价格最终由买卖供需决定。回购增加买盘、破发暂停释放减少新币供应，这两条都是为了让供需更健康；但<b>不承诺价格涨幅</b>，产出与价格都是测算和市场结果，实际结果不保证。</p>
+  </div>
+
+  <div class="sec">四、团队奖励</div>
+  <div class="txt">
+    <p>项目方额外拿出 20% 做上级奖励，是<b>额外释放</b>，不从合伙人的产出里扣。合伙人永远拿满自己的 4,000 颗/年；合伙人自己不参与团队奖励。</p>
+  </div>
+  <div class="rule"><span class="k">合伙矿机 → 直属超级</span><span class="v">9% = 360 颗 / 台 / 年</span></div>
+  <div class="rule"><span class="k">合伙矿机 → 上方创始</span><span class="v">11% = 440 颗 / 台 / 年</span></div>
+  <div class="rule"><span class="k">合伙矿机 → 创始直推</span><span class="v">20% = 800 颗 / 台 / 年</span></div>
+  <div class="rule"><span class="k">超级矿机 → 上方创始</span><span class="v">11% ≈ 4,420 颗 / 台 / 年</span></div>
+  <div class="txt"><p>平台只与创始结算，创始再往下分。团队奖励<b>每日发放</b>（年额 ÷ 365）。</p></div>
+
+  <div class="sec">五、推荐销售奖励</div>
+  <div class="txt">
+    <p>任何级别推荐别人买矿机，推荐人得<b>售价的 15%</b>，以 ACO 发放。合伙人也能拿——这和团队奖励是两套账，互不影响。</p>
+    <p>例：推荐卖出一台超级矿机（1,999 U），推荐人得 299.85 U 等值的 ACO。</p>
+    <p>卖出的矿机自动挂到推荐人自己最顶层的创始伞下（该创始随后按团队奖励规则吃这台矿机的产出奖励）。</p>
+    <p>15% 按售价计算，换算成 ACO 的价格口径将于正式上线前公布。</p>
+  </div>
+
+  <div class="sec">六、质押</div>
+  <div class="rule"><span class="k">年化</span><span class="v">12%</span></div>
+  <div class="rule"><span class="k">类型</span><span class="v">只有活期，随存随取</span></div>
+  <div class="rule"><span class="k">收益来源</span><span class="v">10 亿总量内释放，计入封顶</span></div>
+  <div class="txt"><p>团队奖励默认进入质押；领取的 ACO 按 30 天线性解锁。详情见 <a href="staking.html" style="color:#A4D233;text-decoration:none">ACO 质押页 →</a></p></div>
+
+  <div class="sec">七、排行榜规则</div>
+  <div class="txt">
+    <p>奖励排行榜<b>自正式上线之日起算</b>，此前送出、已有的矿机与产出<b>不计入排名</b>；上线时以当日快照为基线，之后的新增与奖励才上榜。</p>
+    <p><b>团队榜：</b>只统计超级与创始，按团队奖励多少排名。<br>
+    <b>个人榜：</b>所有有矿机的人都能参与，按个人总收益（自产 + 团队奖励）排名。</p>
+  </div>
+
+  <div class="sec">八、赠送股东</div>
+  <div class="txt"><p>赠送股东<b>不赠送矿机，享分红</b>。分红细则<b>将于正式上线前公布</b>。</p></div>
+
+  <div class="sec">九、常见问题</div>
+  <div class="qa"><div class="q">矿机价格会不会涨？</div><div class="a">不会。三档价格永久不变：199 / 1,999 / 9,999 U。</div></div>
+  <div class="qa"><div class="q">为什么币价涨了，新买的矿机产出反而变少？</div><div class="a">因为定产看成交当天的锚价：币价越高，系数越小（系数 = 0.05 ÷ 锚价），同样的价格买到的年产越少。这样后入场的人不会稀释先入场的人。已经买到的矿机产出锁死一年，不受影响。</div></div>
+  <div class="qa"><div class="q">破发（跌破 0.05）怎么办？</div><div class="a">三件事照常运转：新买矿机系数按 1 算、不增产；1 亿团队奖励暂停释放，减少新币供应；销售回购照常进行。你手里的矿机照常每天产出，不受影响。</div></div>
+  <div class="qa"><div class="q">奖励什么时候到？</div><div class="a">团队奖励每日发放。推荐销售奖励的发放时点将于正式上线前公布。</div></div>
+  <div class="qa"><div class="q">矿机到期了怎么办？</div><div class="a">矿机有效期 1 年，到期停止产出。想继续就重新购买，按新成交日的锚价重新定产。</div></div>
+  <div class="qa"><div class="q">产出的币能卖吗？</div><div class="a">能。产出可自由交易，不锁仓。</div></div>
+
+  <a class="backlink" href="blocks.html">← 返回数据公示首页</a>
+  <a class="backlink" href="staking.html" style="margin-left:20px">ACO 质押 →</a>
+  <a class="backlink" href="miner.html" style="margin-left:20px">我的矿机 →</a>
+  <footer>产出为项目方测算，实际结果不保证 · 矿机概念演示，非实物实拍</footer>
+</div>
+</body>
+</html>

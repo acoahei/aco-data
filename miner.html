@@ -109,6 +109,19 @@
         <div class="row total"><span class="k">每年</span><span class="v yr"><span id="totYear"></span><small>ACO</small></span></div>
       </div>
 
+      <div class="sec">发放记录</div>
+      <div class="row"><span class="k">累计已发放</span><span class="v">0<small>ACO</small></span></div>
+      <div class="note">正式上线后开始发放：自产与团队奖励每日发放一笔，这里会逐日列出每一笔发放记录。</div>
+      <div class="add-list"><div class="add-row"><span>暂无发放记录</span><span class="tag">上线后开始</span></div></div>
+
+      <div class="sec">推荐销售奖励</div>
+      <div class="row"><span class="k">每天</span><span class="v">0<small>ACO</small></span></div>
+      <div class="row"><span class="k">每年</span><span class="v">0<small>ACO</small></span></div>
+      <div class="note">推荐别人购买矿机，得售价的 15%，以 ACO 发放，任何级别都能拿（与团队奖励分开计算）；卖出的矿机自动挂到你最顶层的创始伞下。正式上线后开始统计。</div>
+
+      <div class="sec">我的推荐链接</div>
+      <div style="background:#0d0d0d;border:1px solid #262626;border-radius:6px;padding:15px 14px;font-size:13px;color:#8a8f98;word-break:break-all;line-height:1.7">buy.html?ref=（上线后按本人钱包地址自动生成）</div>
+      <div class="note">上线后这里会生成你的专属推荐链接：朋友通过你的链接买矿机，成交后你得售价 15% 的 ACO 奖励。</div>
       <a class="btn ghost" href="buy.html" style="background:none;border:1px solid #A4D233;color:#A4D233;text-decoration:none;text-align:center;margin-top:34px">购买矿机</a>
 
       <div class="sec">团队新增</div>
@@ -157,7 +170,8 @@ function showMe(a){
   $("minerImg").src = TIER_IMG[ht];
   $("minerImg").alt = ht + "矿机";
   $("minerRows").innerHTML = Object.keys(a["矿机构成"]).map(t =>
-    '<div class="row"><span class="k">' + t + '矿机</span><span class="v">× ' + a["矿机构成"][t] + '</span></div>').join("") +
+    '<div class="row"><span class="k">' + t + '矿机</span><span class="v">× ' + a["矿机构成"][t] + '</span></div>' +
+    '<div class="note" style="margin:2px 0 4px">有效期 1 年 · 定产系数 1（存量矿机全额定产） · 到期日以发放日为准，上线时公布</div>').join("") +
     '<div class="row"><span class="k">共计</span><span class="v">' + a["矿机台数"] + '<small>台</small></span></div>';
   $("selfDay").textContent = a.fmt["自产每天"];
   $("selfYear").textContent = a.fmt["自产每年"];
