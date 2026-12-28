@@ -22,10 +22,13 @@
   .team > .node { padding:13px 12px 6px; }
   .team > .node .name { font-size:16px; font-weight:700; }
   .recnote { padding:0 12px 10px 33px; font-size:11.5px; color:#b6bcc4; }
-  .kids { display:none; border-top:1px solid #f1f3f5; }
+  .kids { display:none; }
   .open > .kids { display:block; }
-  .kids .node { cursor:default; border-bottom:1px solid #f1f3f5; padding:9px 12px; }
-  .kids .node:last-child { border-bottom:none; }
+  .syskids { border-top:1px solid #f1f3f5; padding:2px 0 6px; }
+  .tkids { margin-left:17px; border-left:1px solid #e8ebef; padding-left:6px; }
+  .tnode .name { font-weight:600; }
+  .kids .mrow { display:flex; align-items:center; gap:7px; padding:9px 12px; border-bottom:1px solid #f1f3f5; }
+  .kids .mrow:last-child { border-bottom:none; }
   .idx { flex:none; width:34px; font-size:12px; color:#b6bcc4; }
   footer { text-align:center; color:#b6bcc4; font-size:12px; padding:0 0 26px; }
 </style>
@@ -42,35 +45,60 @@
 <script>
 const app = document.getElementById('app');
 const summaryEl = document.getElementById('summary');
-fetch('gifted-blocks.json?v=' + Date.now()).then(r => r.json()).then(blocks => {
-  const total = blocks.reduce((a, b) => a + b.people.length, 0);
+
+function memberRow(p, i) {
+  const row = document.createElement('div');
+  row.className = 'mrow';
+  row.innerHTML = '<span class="idx">' + (i + 1) + '</span><span class="name"></span>';
+  row.querySelector('.name').textContent = p.n;
+  return row;
+}
+
+function headRow(label, cntText, cls) {
+  const head = document.createElement('div');
+  head.className = 'node' + (cls ? ' ' + cls : '');
+  head.innerHTML = '<span class="arrow">▶</span><span class="name"></span>' +
+    '<span class="cnt">' + cntText + '</span>';
+  head.querySelector('.name').textContent = label;
+  return head;
+}
+
+fetch('gifted-blocks2.json?v=' + Date.now()).then(r => r.json()).then(blocks => {
+  const total = blocks.reduce((a, b) => a + (b.teams
+    ? b.teams.reduce((x, t) => x + t.people.length, 0)
+    : b.people.length), 0);
   summaryEl.textContent = '共 ' + total.toLocaleString('en-US') + ' 人';
   blocks.forEach((b, bi) => {
+    const sysPeople = b.teams ? b.teams.reduce((x, t) => x + t.people.length, 0) : b.people.length;
     const card = document.createElement('div');
     card.className = 'team';
     card.id = 'block-' + bi;
-    const head = document.createElement('div');
-    head.className = 'node';
-    head.innerHTML = '<span class="arrow">▶</span><span class="name"></span>' +
-      '<span class="cnt">' + b.people.length.toLocaleString('en-US') + ' 人</span>';
-    head.querySelector('.name').textContent = b.sys;
+    const head = headRow(b.sys, sysPeople.toLocaleString('en-US') + ' 人');
     head.addEventListener('click', () => card.classList.toggle('open'));
     card.appendChild(head);
-    if (b.records !== b.people.length) {
+    if (b.records !== sysPeople) {
       const note = document.createElement('div');
       note.className = 'recnote';
       note.textContent = '共 ' + b.records.toLocaleString('en-US') + ' 条记录';
       card.appendChild(note);
     }
     const kids = document.createElement('div');
-    kids.className = 'kids';
-    b.people.forEach((p, i) => {
-      const row = document.createElement('div');
-      row.className = 'node';
-      row.innerHTML = '<span class="idx">' + (i + 1) + '</span><span class="name"></span>';
-      row.querySelector('.name').textContent = p.n;
-      kids.appendChild(row);
-    });
+    kids.className = 'kids syskids';
+    if (b.teams) {
+      b.teams.forEach(t => {
+        const twrap = document.createElement('div');
+        const thead = headRow(t.team, t.people.length.toLocaleString('en-US') + ' 人', 'tnode');
+        thead.addEventListener('click', () => twrap.classList.toggle('open'));
+        twrap.appendChild(thead);
+        const tkids = document.createElement('div');
+        tkids.className = 'kids tkids';
+        t.people.forEach((p, i) => tkids.appendChild(memberRow(p, i)));
+        twrap.appendChild(tkids);
+        kids.appendChild(twrap);
+      });
+    } else {
+      b.people.forEach((p, i) => kids.appendChild(memberRow(p, i)));
+    }
     card.appendChild(kids);
     app.appendChild(card);
   });
