@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ACO矿机 · 我的矿机</title>
+<meta property="og:title" content="ACO矿机">
+<meta property="og:description" content="输入钱包地址，查看我的矿机产出与团队数据">
+<meta property="og:image" content="https://acoahei.github.io/aco-data/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#000; color:#fff; min-height:100vh; }
+  .wrap { max-width:520px; margin:0 auto; padding:28px 20px 60px; }
+  .star { color:#A4D233; }
+  .logo-row { display:flex; align-items:center; gap:10px; }
+  .logo-star { width:30px; height:30px; flex:none; }
+  h1.big { font-size:34px; font-weight:800; letter-spacing:1px; margin-top:26px; }
+  .grey { color:#8a8f98; }
+  .small { font-size:12.5px; color:#8a8f98; }
+  /* login */
+  #loginView { padding-top:6vh; }
+  .field { margin-top:30px; }
+  .field label { display:block; font-size:13px; color:#b9bec6; margin-bottom:9px; font-weight:600; letter-spacing:.5px; }
+  .field input { width:100%; background:#111; border:1px solid #262626; border-radius:12px; padding:15px 14px; font-size:15px; color:#fff; outline:none; }
+  .field input:focus { border-color:#A4D233; }
+  .field input::placeholder { color:#555b63; }
+  .btn { display:block; width:100%; margin-top:22px; background:#A4D233; color:#000; border:none; border-radius:12px; padding:15px 0; font-size:16.5px; font-weight:800; letter-spacing:1px; cursor:pointer; }
+  .btn:active { opacity:.85; }
+  #err { display:none; margin-top:16px; background:#1c0f0f; border:1px solid #5a2323; color:#ff9c9c; border-radius:10px; padding:11px 13px; font-size:13.5px; line-height:1.55; }
+  .backlink { display:inline-block; margin-top:34px; color:#8a8f98; font-size:13px; text-decoration:none; }
+  /* personal */
+  #meView { display:none; }
+  .topbar { display:flex; align-items:flex-start; gap:10px; }
+  .who { flex:1; min-width:0; }
+  .who .nm { font-size:27px; font-weight:800; letter-spacing:.5px; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .badge { font-size:11.5px; padding:2.5px 10px; border-radius:20px; font-weight:700; background:#1d2607; color:#A4D233; border:1px solid #A4D233; }
+  .addr { font-size:11.5px; color:#6d7278; word-break:break-all; margin-top:6px; font-family:ui-monospace,Menlo,monospace; }
+  #logoutBtn { flex:none; background:#141414; color:#c9cdd3; border:1px solid #2b2b2b; border-radius:9px; padding:8px 13px; font-size:13px; cursor:pointer; }
+  .miner-stage { margin-top:30px; background:radial-gradient(ellipse at 50% 88%, #1b1b1b 0%, #060606 62%); border:1px solid #1c1c1c; border-radius:18px; padding:26px 10px 8px; text-align:center; }
+  .miner-stage svg { max-width:100%; height:auto; }
+  .stage-cap { font-size:12px; color:#6d7278; padding:10px 0 14px; letter-spacing:2px; }
+  .card { background:#101010; border:1px solid #1e1e1e; border-radius:16px; padding:18px 17px; margin-top:14px; }
+  .card h3 { font-size:13px; color:#b9bec6; font-weight:700; letter-spacing:2px; margin-bottom:12px; }
+  .kv { display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; }
+  .kv .k { font-size:13.5px; color:#8a8f98; }
+  .kv .v { font-size:19px; font-weight:700; }
+  .kv .v small { font-size:12px; color:#8a8f98; font-weight:500; margin-left:3px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { background:#171717; border:1px solid #262626; border-radius:10px; padding:8px 12px; font-size:13.5px; }
+  .chip b { color:#A4D233; font-size:15px; }
+  .total-card { background:linear-gradient(160deg,#141a06 0%, #0c0c0c 55%); border:1px solid #A4D233; }
+  .total-num { font-size:31px; font-weight:800; color:#A4D233; letter-spacing:.3px; }
+  .total-num small { font-size:13px; color:#9fb86a; font-weight:600; }
+  .tabs { display:flex; gap:7px; margin-bottom:12px; }
+  .tabs button { flex:1; background:#171717; color:#b9bec6; border:1px solid #262626; border-radius:9px; padding:9px 0; font-size:13.5px; font-weight:600; cursor:pointer; }
+  .tabs button.on { background:#A4D233; color:#000; border-color:#A4D233; font-weight:800; }
+  .add-count { font-size:14px; margin-bottom:10px; }
+  .add-count b { color:#A4D233; font-size:19px; }
+  .add-list { max-height:290px; overflow-y:auto; border-top:1px solid #1e1e1e; }
+  .add-row { display:flex; justify-content:space-between; align-items:center; padding:8.5px 2px; border-bottom:1px solid #191919; font-size:14px; }
+  .add-row .tag { font-size:10.5px; padding:1.5px 8px; border-radius:20px; font-weight:600; background:#1d2607; color:#A4D233; border:1px solid #3c4d14; flex:none; margin-left:10px; }
+  .add-row .tag.p { background:#171717; color:#9aa1ab; border-color:#2b2b2b; }
+  footer { text-align:center; color:#555b63; font-size:12px; margin-top:30px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 登录 -->
+  <div id="loginView">
+    <div class="logo-row">
+      <svg class="logo-star" viewBox="0 0 40 40"><path d="M20 1 Q22.2 17.8 39 20 Q22.2 22.2 20 39 Q17.8 22.2 1 20 Q17.8 17.8 20 1 Z" fill="#A4D233"/></svg>
+      <span style="font-size:19px;font-weight:800;letter-spacing:2px">ACO</span>
+    </div>
+    <h1 class="big">ACO 矿机</h1>
+    <p class="grey" style="margin-top:10px;font-size:14.5px;line-height:1.7">输入您的钱包地址，进入我的矿机页面，<br>查看矿机产出与团队数据。</p>
+    <div class="field">
+      <label for="addrInput">钱包地址</label>
+      <input id="addrInput" type="text" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div id="err"></div>
+    <button class="btn" id="loginBtn">进入我的矿机</button>
+    <a class="backlink" href="blocks.html">← 返回数据公示首页</a>
+  </div>
+
+  <!-- 个人页 -->
+  <div id="meView">
+    <div class="topbar">
+      <div class="who">
+        <div class="nm"><span id="pName"></span><span class="badge" id="pTier"></span></div>
+        <div style="margin-top:7px;font-size:13.5px;color:#b9bec6">团队共 <b id="pTeam" style="color:#fff"></b> 人</div>
+        <div class="addr" id="pAddr"></div>
+      </div>
+      <button id="logoutBtn">退出登录</button>
+    </div>
+
+    <div class="miner-stage">
+      <div id="minerSvg"></div>
+      <div class="stage-cap" id="stageCap"></div>
+    </div>
+
+    <div class="card">
+      <h3>我的矿机</h3>
+      <div class="chips" id="minerChips"></div>
+    </div>
+
+    <div class="card">
+      <h3>自产</h3>
+      <div class="kv"><span class="k">每天</span><span class="v"><span id="selfDay"></span><small>ACO</small></span></div>
+      <div class="kv"><span class="k">每年</span><span class="v"><span id="selfYear"></span><small>ACO</small></span></div>
+    </div>
+
+    <div class="card">
+      <h3>团队奖励</h3>
+      <div class="kv"><span class="k">每天</span><span class="v"><span id="teamDay"></span><small>ACO</small></span></div>
+      <div class="kv"><span class="k">每年</span><span class="v"><span id="teamYear"></span><small>ACO</small></span></div>
+      <div class="small" id="teamMakeup" style="margin-top:9px;line-height:1.7"></div>
+    </div>
+
+    <div class="card total-card">
+      <h3 style="color:#A4D233">合计</h3>
+      <div class="kv"><span class="k">每天</span><span class="total-num"><span id="totDay"></span><small> ACO</small></span></div>
+      <div class="kv"><span class="k">每年</span><span class="total-num"><span id="totYear"></span><small> ACO</small></span></div>
+    </div>
+
+    <div class="card">
+      <h3>团队新增</h3>
+      <div class="tabs" id="addTabs">
+        <button data-k="本日新增" class="on">本日</button>
+        <button data-k="本周新增">本周</button>
+        <button data-k="本月新增">本月</button>
+        <button data-k="一年内新增">一年内</button>
+      </div>
+      <div class="add-count" id="addCount"></div>
+      <div class="add-list" id="addList"></div>
+      <div class="small" style="margin-top:10px">新增记录自 2026-12-28 起累计</div>
+    </div>
+
+    <footer>数据更新于 2026-12-28<br>产出为项目方测算，实际结果不保证 · 矿机概念演示，非实物实拍</footer>
+  </div>
+
+</div>
+<script>
+const ACCOUNTS = [{"姓名": "可玉", "名单姓名": "籍东文", "级别": "创始", "登录地址": "0xbc7429ca3126a4b8d0251ce9b2ad8ee82abdc133", "地址数": 1, "矿机台数": 1, "矿机构成": {"创始": 1}, "自产": {"每年": 200985, "每天": 550.6}, "团队奖励": {"每年": 1102469.2, "每天": 3020.5, "伞下超级台数": 120, "伞下合伙台数": 1274, "直推合伙数": 32, "非直推合伙数": 1242}, "合计": {"每年": 1303454.2, "每天": 3571.1}, "团队总人数": 1395, "本日新增": {"人数": 75, "名单": [{"姓名": "Aco华姿", "级别": "合伙"}, {"姓名": "Aco洁美", "级别": "合伙"}, {"姓名": "Aco福人", "级别": "合伙"}, {"姓名": "Aco随便", "级别": "合伙"}, {"姓名": "Aco龙宇腾飞", "级别": "合伙"}, {"姓名": "A桐昊", "级别": "合伙"}, {"姓名": "FXM范喜明", "级别": "合伙"}, {"姓名": "Scenery", "级别": "合伙"}, {"姓名": "为自己奋斗", "级别": "合伙"}, {"姓名": "人心齐1", "级别": "合伙"}, {"姓名": "付晟玮", "级别": "合伙"}, {"姓名": "佳洋", "级别": "合伙"}, {"姓名": "健康快乐，小宇", "级别": "合伙"}, {"姓名": "兄弟1980", "级别": "合伙"}, {"姓名": "刘同志", "级别": "合伙"}, {"姓名": "刘洪波1199", "级别": "合伙"}, {"姓名": "厚德载物，大哥", "级别": "合伙"}, {"姓名": "园595", "级别": "合伙"}, {"姓名": "土豆lj", "级别": "合伙"}, {"姓名": "大海9575", "级别": "合伙"}, {"姓名": "将军W", "级别": "合伙"}, {"姓名": "将帅S", "级别": "合伙"}, {"姓名": "崔伟春", "级别": "合伙"}, {"姓名": "平安。", "级别": "合伙"}, {"姓名": "平安健康", "级别": "超级"}, {"姓名": "张利平", "级别": "合伙"}, {"姓名": "徐衍彬", "级别": "合伙"}, {"姓名": "心想事成2000", "级别": "合伙"}, {"姓名": "敦化1玉玲", "级别": "合伙"}, {"姓名": "新华保险王书巧", "级别": "合伙"}, {"姓名": "昊童2", "级别": "合伙"}, {"姓名": "昌盛0327", "级别": "合伙"}, {"姓名": "明天更美好 ×2", "级别": "合伙"}, {"姓名": "春暖花开", "级别": "合伙"}, {"姓名": "晓峰$", "级别": "合伙"}, {"姓名": "晰航", "级别": "合伙"}, {"姓名": "曹文芳", "级别": "合伙"}, {"姓名": "曼陀罗", "级别": "合伙"}, {"姓名": "杍芊", "级别": "合伙"}, {"姓名": "李云", "级别": "合伙"}, {"姓名": "李玲", "级别": "合伙"}, {"姓名": "沙漠上的绿洲", "级别": "合伙"}, {"姓名": "泰山移1", "级别": "合伙"}, {"姓名": "洋洋刘", "级别": "合伙"}, {"姓名": "涵宝0805", "级别": "合伙"}, {"姓名": "温馨", "级别": "合伙"}, {"姓名": "王书艳", "级别": "超级"}, {"姓名": "王国伟", "级别": "合伙"}, {"姓名": "王坤0917 ×2", "级别": "合伙"}, {"姓名": "王建学", "级别": "合伙"}, {"姓名": "王建琪 ×2", "级别": "合伙"}, {"姓名": "王得国 ×2", "级别": "合伙"}, {"姓名": "王晓转", "级别": "合伙"}, {"姓名": "王松518", "级别": "合伙"}, {"姓名": "王桂红 ×2", "级别": "合伙"}, {"姓名": "甄宏24698", "级别": "合伙"}, {"姓名": "畅泰家具", "级别": "合伙"}, {"姓名": "百善孝为先", "级别": "合伙"}, {"姓名": "真诚的人", "级别": "合伙"}, {"姓名": "紫桐", "级别": "合伙"}, {"姓名": "缘分0219 ×2", "级别": "合伙"}, {"姓名": "致英", "级别": "合伙"}, {"姓名": "舒心快乐", "级别": "合伙"}, {"姓名": "花20001127", "级别": "合伙"}, {"姓名": "芷伊520", "级别": "合伙"}, {"姓名": "袁鑫铭", "级别": "超级"}, {"姓名": "赵玲华", "级别": "合伙"}, {"姓名": "赵蕊", "级别": "合伙"}, {"姓名": "邓永丽", "级别": "合伙"}, {"姓名": "邢建涛", "级别": "合伙"}, {"姓名": "郭令波-波", "级别": "合伙"}, {"姓名": "鑫敏G", "级别": "合伙"}, {"姓名": "鑫鑫（xin） ×2", "级别": "合伙"}, {"姓名": "霞姿月韵", "级别": "合伙"}, {"姓名": "静观", "级别": "合伙"}]}, "本周新增": {"人数": 75, "名单": [{"姓名": "Aco华姿", "级别": "合伙"}, {"姓名": "Aco洁美", "级别": "合伙"}, {"姓名": "Aco福人", "级别": "合伙"}, {"姓名": "Aco随便", "级别": "合伙"}, {"姓名": "Aco龙宇腾飞", "级别": "合伙"}, {"姓名": "A桐昊", "级别": "合伙"}, {"姓名": "FXM范喜明", "级别": "合伙"}, {"姓名": "Scenery", "级别": "合伙"}, {"姓名": "为自己奋斗", "级别": "合伙"}, {"姓名": "人心齐1", "级别": "合伙"}, {"姓名": "付晟玮", "级别": "合伙"}, {"姓名": "佳洋", "级别": "合伙"}, {"姓名": "健康快乐，小宇", "级别": "合伙"}, {"姓名": "兄弟1980", "级别": "合伙"}, {"姓名": "刘同志", "级别": "合伙"}, {"姓名": "刘洪波1199", "级别": "合伙"}, {"姓名": "厚德载物，大哥", "级别": "合伙"}, {"姓名": "园595", "级别": "合伙"}, {"姓名": "土豆lj", "级别": "合伙"}, {"姓名": "大海9575", "级别": "合伙"}, {"姓名": "将军W", "级别": "合伙"}, {"姓名": "将帅S", "级别": "合伙"}, {"姓名": "崔伟春", "级别": "合伙"}, {"姓名": "平安。", "级别": "合伙"}, {"姓名": "平安健康", "级别": "超级"}, {"姓名": "张利平", "级别": "合伙"}, {"姓名": "徐衍彬", "级别": "合伙"}, {"姓名": "心想事成2000", "级别": "合伙"}, {"姓名": "敦化1玉玲", "级别": "合伙"}, {"姓名": "新华保险王书巧", "级别": "合伙"}, {"姓名": "昊童2", "级别": "合伙"}, {"姓名": "昌盛0327", "级别": "合伙"}, {"姓名": "明天更美好 ×2", "级别": "合伙"}, {"姓名": "春暖花开", "级别": "合伙"}, {"姓名": "晓峰$", "级别": "合伙"}, {"姓名": "晰航", "级别": "合伙"}, {"姓名": "曹文芳", "级别": "合伙"}, {"姓名": "曼陀罗", "级别": "合伙"}, {"姓名": "杍芊", "级别": "合伙"}, {"姓名": "李云", "级别": "合伙"}, {"姓名": "李玲", "级别": "合伙"}, {"姓名": "沙漠上的绿洲", "级别": "合伙"}, {"姓名": "泰山移1", "级别": "合伙"}, {"姓名": "洋洋刘", "级别": "合伙"}, {"姓名": "涵宝0805", "级别": "合伙"}, {"姓名": "温馨", "级别": "合伙"}, {"姓名": "王书艳", "级别": "超级"}, {"姓名": "王国伟", "级别": "合伙"}, {"姓名": "王坤0917 ×2", "级别": "合伙"}, {"姓名": "王建学", "级别": "合伙"}, {"姓名": "王建琪 ×2", "级别": "合伙"}, {"姓名": "王得国 ×2", "级别": "合伙"}, {"姓名": "王晓转", "级别": "合伙"}, {"姓名": "王松518", "级别": "合伙"}, {"姓名": "王桂红 ×2", "级别": "合伙"}, {"姓名": "甄宏24698", "级别": "合伙"}, {"姓名": "畅泰家具", "级别": "合伙"}, {"姓名": "百善孝为先", "级别": "合伙"}, {"姓名": "真诚的人", "级别": "合伙"}, {"姓名": "紫桐", "级别": "合伙"}, {"姓名": "缘分0219 ×2", "级别": "合伙"}, {"姓名": "致英", "级别": "合伙"}, {"姓名": "舒心快乐", "级别": "合伙"}, {"姓名": "花20001127", "级别": "合伙"}, {"姓名": "芷伊520", "级别": "合伙"}, {"姓名": "袁鑫铭", "级别": "超级"}, {"姓名": "赵玲华", "级别": "合伙"}, {"姓名": "赵蕊", "级别": "合伙"}, {"姓名": "邓永丽", "级别": "合伙"}, {"姓名": "邢建涛", "级别": "合伙"}, {"姓名": "郭令波-波", "级别": "合伙"}, {"姓名": "鑫敏G", "级别": "合伙"}, {"姓名": "鑫鑫（xin） ×2", "级别": "合伙"}, {"姓名": "霞姿月韵", "级别": "合伙"}, {"姓名": "静观", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "本月新增": {"人数": 75, "名单": [{"姓名": "Aco华姿", "级别": "合伙"}, {"姓名": "Aco洁美", "级别": "合伙"}, {"姓名": "Aco福人", "级别": "合伙"}, {"姓名": "Aco随便", "级别": "合伙"}, {"姓名": "Aco龙宇腾飞", "级别": "合伙"}, {"姓名": "A桐昊", "级别": "合伙"}, {"姓名": "FXM范喜明", "级别": "合伙"}, {"姓名": "Scenery", "级别": "合伙"}, {"姓名": "为自己奋斗", "级别": "合伙"}, {"姓名": "人心齐1", "级别": "合伙"}, {"姓名": "付晟玮", "级别": "合伙"}, {"姓名": "佳洋", "级别": "合伙"}, {"姓名": "健康快乐，小宇", "级别": "合伙"}, {"姓名": "兄弟1980", "级别": "合伙"}, {"姓名": "刘同志", "级别": "合伙"}, {"姓名": "刘洪波1199", "级别": "合伙"}, {"姓名": "厚德载物，大哥", "级别": "合伙"}, {"姓名": "园595", "级别": "合伙"}, {"姓名": "土豆lj", "级别": "合伙"}, {"姓名": "大海9575", "级别": "合伙"}, {"姓名": "将军W", "级别": "合伙"}, {"姓名": "将帅S", "级别": "合伙"}, {"姓名": "崔伟春", "级别": "合伙"}, {"姓名": "平安。", "级别": "合伙"}, {"姓名": "平安健康", "级别": "超级"}, {"姓名": "张利平", "级别": "合伙"}, {"姓名": "徐衍彬", "级别": "合伙"}, {"姓名": "心想事成2000", "级别": "合伙"}, {"姓名": "敦化1玉玲", "级别": "合伙"}, {"姓名": "新华保险王书巧", "级别": "合伙"}, {"姓名": "昊童2", "级别": "合伙"}, {"姓名": "昌盛0327", "级别": "合伙"}, {"姓名": "明天更美好 ×2", "级别": "合伙"}, {"姓名": "春暖花开", "级别": "合伙"}, {"姓名": "晓峰$", "级别": "合伙"}, {"姓名": "晰航", "级别": "合伙"}, {"姓名": "曹文芳", "级别": "合伙"}, {"姓名": "曼陀罗", "级别": "合伙"}, {"姓名": "杍芊", "级别": "合伙"}, {"姓名": "李云", "级别": "合伙"}, {"姓名": "李玲", "级别": "合伙"}, {"姓名": "沙漠上的绿洲", "级别": "合伙"}, {"姓名": "泰山移1", "级别": "合伙"}, {"姓名": "洋洋刘", "级别": "合伙"}, {"姓名": "涵宝0805", "级别": "合伙"}, {"姓名": "温馨", "级别": "合伙"}, {"姓名": "王书艳", "级别": "超级"}, {"姓名": "王国伟", "级别": "合伙"}, {"姓名": "王坤0917 ×2", "级别": "合伙"}, {"姓名": "王建学", "级别": "合伙"}, {"姓名": "王建琪 ×2", "级别": "合伙"}, {"姓名": "王得国 ×2", "级别": "合伙"}, {"姓名": "王晓转", "级别": "合伙"}, {"姓名": "王松518", "级别": "合伙"}, {"姓名": "王桂红 ×2", "级别": "合伙"}, {"姓名": "甄宏24698", "级别": "合伙"}, {"姓名": "畅泰家具", "级别": "合伙"}, {"姓名": "百善孝为先", "级别": "合伙"}, {"姓名": "真诚的人", "级别": "合伙"}, {"姓名": "紫桐", "级别": "合伙"}, {"姓名": "缘分0219 ×2", "级别": "合伙"}, {"姓名": "致英", "级别": "合伙"}, {"姓名": "舒心快乐", "级别": "合伙"}, {"姓名": "花20001127", "级别": "合伙"}, {"姓名": "芷伊520", "级别": "合伙"}, {"姓名": "袁鑫铭", "级别": "超级"}, {"姓名": "赵玲华", "级别": "合伙"}, {"姓名": "赵蕊", "级别": "合伙"}, {"姓名": "邓永丽", "级别": "合伙"}, {"姓名": "邢建涛", "级别": "合伙"}, {"姓名": "郭令波-波", "级别": "合伙"}, {"姓名": "鑫敏G", "级别": "合伙"}, {"姓名": "鑫鑫（xin） ×2", "级别": "合伙"}, {"姓名": "霞姿月韵", "级别": "合伙"}, {"姓名": "静观", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "一年内新增": {"人数": 75, "名单": [{"姓名": "Aco华姿", "级别": "合伙"}, {"姓名": "Aco洁美", "级别": "合伙"}, {"姓名": "Aco福人", "级别": "合伙"}, {"姓名": "Aco随便", "级别": "合伙"}, {"姓名": "Aco龙宇腾飞", "级别": "合伙"}, {"姓名": "A桐昊", "级别": "合伙"}, {"姓名": "FXM范喜明", "级别": "合伙"}, {"姓名": "Scenery", "级别": "合伙"}, {"姓名": "为自己奋斗", "级别": "合伙"}, {"姓名": "人心齐1", "级别": "合伙"}, {"姓名": "付晟玮", "级别": "合伙"}, {"姓名": "佳洋", "级别": "合伙"}, {"姓名": "健康快乐，小宇", "级别": "合伙"}, {"姓名": "兄弟1980", "级别": "合伙"}, {"姓名": "刘同志", "级别": "合伙"}, {"姓名": "刘洪波1199", "级别": "合伙"}, {"姓名": "厚德载物，大哥", "级别": "合伙"}, {"姓名": "园595", "级别": "合伙"}, {"姓名": "土豆lj", "级别": "合伙"}, {"姓名": "大海9575", "级别": "合伙"}, {"姓名": "将军W", "级别": "合伙"}, {"姓名": "将帅S", "级别": "合伙"}, {"姓名": "崔伟春", "级别": "合伙"}, {"姓名": "平安。", "级别": "合伙"}, {"姓名": "平安健康", "级别": "超级"}, {"姓名": "张利平", "级别": "合伙"}, {"姓名": "徐衍彬", "级别": "合伙"}, {"姓名": "心想事成2000", "级别": "合伙"}, {"姓名": "敦化1玉玲", "级别": "合伙"}, {"姓名": "新华保险王书巧", "级别": "合伙"}, {"姓名": "昊童2", "级别": "合伙"}, {"姓名": "昌盛0327", "级别": "合伙"}, {"姓名": "明天更美好 ×2", "级别": "合伙"}, {"姓名": "春暖花开", "级别": "合伙"}, {"姓名": "晓峰$", "级别": "合伙"}, {"姓名": "晰航", "级别": "合伙"}, {"姓名": "曹文芳", "级别": "合伙"}, {"姓名": "曼陀罗", "级别": "合伙"}, {"姓名": "杍芊", "级别": "合伙"}, {"姓名": "李云", "级别": "合伙"}, {"姓名": "李玲", "级别": "合伙"}, {"姓名": "沙漠上的绿洲", "级别": "合伙"}, {"姓名": "泰山移1", "级别": "合伙"}, {"姓名": "洋洋刘", "级别": "合伙"}, {"姓名": "涵宝0805", "级别": "合伙"}, {"姓名": "温馨", "级别": "合伙"}, {"姓名": "王书艳", "级别": "超级"}, {"姓名": "王国伟", "级别": "合伙"}, {"姓名": "王坤0917 ×2", "级别": "合伙"}, {"姓名": "王建学", "级别": "合伙"}, {"姓名": "王建琪 ×2", "级别": "合伙"}, {"姓名": "王得国 ×2", "级别": "合伙"}, {"姓名": "王晓转", "级别": "合伙"}, {"姓名": "王松518", "级别": "合伙"}, {"姓名": "王桂红 ×2", "级别": "合伙"}, {"姓名": "甄宏24698", "级别": "合伙"}, {"姓名": "畅泰家具", "级别": "合伙"}, {"姓名": "百善孝为先", "级别": "合伙"}, {"姓名": "真诚的人", "级别": "合伙"}, {"姓名": "紫桐", "级别": "合伙"}, {"姓名": "缘分0219 ×2", "级别": "合伙"}, {"姓名": "致英", "级别": "合伙"}, {"姓名": "舒心快乐", "级别": "合伙"}, {"姓名": "花20001127", "级别": "合伙"}, {"姓名": "芷伊520", "级别": "合伙"}, {"姓名": "袁鑫铭", "级别": "超级"}, {"姓名": "赵玲华", "级别": "合伙"}, {"姓名": "赵蕊", "级别": "合伙"}, {"姓名": "邓永丽", "级别": "合伙"}, {"姓名": "邢建涛", "级别": "合伙"}, {"姓名": "郭令波-波", "级别": "合伙"}, {"姓名": "鑫敏G", "级别": "合伙"}, {"姓名": "鑫鑫（xin） ×2", "级别": "合伙"}, {"姓名": "霞姿月韵", "级别": "合伙"}, {"姓名": "静观", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "fmt": {"自产每天": "550.6", "自产每年": "200,985.00", "奖励每天": "3,020.5", "奖励每年": "1,102,469.20", "合计每天": "3,571.1", "合计每年": "1,303,454.20"}}, {"姓名": "运满乾坤", "名单姓名": "运满乾坤", "级别": "创始", "登录地址": "0xcfc00ea920c364b664aca161c263748f4240bc02", "地址数": 1, "矿机台数": 1, "矿机构成": {"创始": 1}, "自产": {"每年": 200985, "每天": 550.6}, "团队奖励": {"每年": 279577.75, "每天": 766.0, "伞下超级台数": 25, "伞下合伙台数": 372, "直推合伙数": 15, "非直推合伙数": 357}, "合计": {"每年": 480562.75, "每天": 1316.6}, "团队总人数": 398, "本日新增": {"人数": 4, "名单": [{"姓名": "丽娜添福", "级别": "合伙"}, {"姓名": "招财进宝2027", "级别": "合伙"}, {"姓名": "朵拉-3", "级别": "合伙"}, {"姓名": "福运自来", "级别": "合伙"}]}, "本周新增": {"人数": 4, "名单": [{"姓名": "丽娜添福", "级别": "合伙"}, {"姓名": "招财进宝2027", "级别": "合伙"}, {"姓名": "朵拉-3", "级别": "合伙"}, {"姓名": "福运自来", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "本月新增": {"人数": 4, "名单": [{"姓名": "丽娜添福", "级别": "合伙"}, {"姓名": "招财进宝2027", "级别": "合伙"}, {"姓名": "朵拉-3", "级别": "合伙"}, {"姓名": "福运自来", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "一年内新增": {"人数": 4, "名单": [{"姓名": "丽娜添福", "级别": "合伙"}, {"姓名": "招财进宝2027", "级别": "合伙"}, {"姓名": "朵拉-3", "级别": "合伙"}, {"姓名": "福运自来", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "fmt": {"自产每天": "550.6", "自产每年": "200,985.00", "奖励每天": "766.0", "奖励每年": "279,577.75", "合计每天": "1,316.6", "合计每年": "480,562.75"}}, {"姓名": "吉安1", "名单姓名": "吉安1", "级别": "创始", "登录地址": "0x6e04c164668f4693cad0fd474b396ea2f7584498", "地址数": 1, "矿机台数": 1, "矿机构成": {"创始": 1}, "自产": {"每年": 200985, "每天": 550.6}, "团队奖励": {"每年": 102839.28, "每天": 281.8, "伞下超级台数": 8, "伞下合伙台数": 146, "直推合伙数": 9, "非直推合伙数": 137}, "合计": {"每年": 303824.28, "每天": 832.4}, "团队总人数": 155, "本日新增": {"人数": 1, "名单": [{"姓名": "杜娟花开", "级别": "合伙"}]}, "本周新增": {"人数": 1, "名单": [{"姓名": "杜娟花开", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "本月新增": {"人数": 1, "名单": [{"姓名": "杜娟花开", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "一年内新增": {"人数": 1, "名单": [{"姓名": "杜娟花开", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "fmt": {"自产每天": "550.6", "自产每年": "200,985.00", "奖励每天": "281.8", "奖励每年": "102,839.28", "合计每天": "832.4", "合计每年": "303,824.28"}}, {"姓名": "祥云环绕", "名单姓名": "祥云环绕", "级别": "创始", "登录地址": "0x4d7e718b5f98adb052e8a9bc1f8d2ec2ad6b9896", "地址数": 1, "矿机台数": 1, "矿机构成": {"创始": 1}, "自产": {"每年": 200985, "每天": 550.6}, "团队奖励": {"每年": 166819.37, "每天": 457.0, "伞下超级台数": 7, "伞下合伙台数": 290, "直推合伙数": 23, "非直推合伙数": 267}, "合计": {"每年": 367804.37, "每天": 1007.7}, "团队总人数": 298, "本日新增": {"人数": 2, "名单": [{"姓名": "李小红好", "级别": "合伙"}, {"姓名": "李玉秀", "级别": "合伙"}]}, "本周新增": {"人数": 2, "名单": [{"姓名": "李小红好", "级别": "合伙"}, {"姓名": "李玉秀", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "本月新增": {"人数": 2, "名单": [{"姓名": "李小红好", "级别": "合伙"}, {"姓名": "李玉秀", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "一年内新增": {"人数": 2, "名单": [{"姓名": "李小红好", "级别": "合伙"}, {"姓名": "李玉秀", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "fmt": {"自产每天": "550.6", "自产每年": "200,985.00", "奖励每天": "457.0", "奖励每年": "166,819.37", "合计每天": "1,007.7", "合计每年": "367,804.37"}}, {"姓名": "黄瑞芬-清洁", "名单姓名": "黄瑞芬-清洁", "级别": "创始", "登录地址": "0x0d912ef2aef68d5fbab1b009551abfc468e9f6ba", "地址数": 1, "矿机台数": 2, "矿机构成": {"超级": 1, "创始": 1}, "自产": {"每年": 241166, "每天": 660.7}, "团队奖励": {"每年": 66959.64, "每天": 183.5, "伞下超级台数": 4, "伞下合伙台数": 103, "直推合伙数": 11, "非直推合伙数": 92}, "合计": {"每年": 308125.64, "每天": 844.2}, "团队总人数": 108, "本日新增": {"人数": 16, "名单": [{"姓名": "《阳光灿烂》", "级别": "合伙"}, {"姓名": "只强（杨靖泽）", "级别": "合伙"}, {"姓名": "幸福快乐每一天", "级别": "合伙"}, {"姓名": "张伟A", "级别": "合伙"}, {"姓名": "张晓娜", "级别": "合伙"}, {"姓名": "张磊A", "级别": "合伙"}, {"姓名": "张立卿", "级别": "合伙"}, {"姓名": "星光大道 ×2", "级别": "合伙"}, {"姓名": "朱瑞瑞", "级别": "合伙"}, {"姓名": "朱金金", "级别": "超级"}, {"姓名": "李广涛", "级别": "合伙"}, {"姓名": "杨婷-天使", "级别": "合伙"}, {"姓名": "王琳A", "级别": "合伙"}, {"姓名": "网络海洋", "级别": "合伙"}, {"姓名": "贾家兴旺", "级别": "合伙"}, {"姓名": "静靖妈妈", "级别": "合伙"}]}, "本周新增": {"人数": 16, "名单": [{"姓名": "《阳光灿烂》", "级别": "合伙"}, {"姓名": "只强（杨靖泽）", "级别": "合伙"}, {"姓名": "幸福快乐每一天", "级别": "合伙"}, {"姓名": "张伟A", "级别": "合伙"}, {"姓名": "张晓娜", "级别": "合伙"}, {"姓名": "张磊A", "级别": "合伙"}, {"姓名": "张立卿", "级别": "合伙"}, {"姓名": "星光大道 ×2", "级别": "合伙"}, {"姓名": "朱瑞瑞", "级别": "合伙"}, {"姓名": "朱金金", "级别": "超级"}, {"姓名": "李广涛", "级别": "合伙"}, {"姓名": "杨婷-天使", "级别": "合伙"}, {"姓名": "王琳A", "级别": "合伙"}, {"姓名": "网络海洋", "级别": "合伙"}, {"姓名": "贾家兴旺", "级别": "合伙"}, {"姓名": "静靖妈妈", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "本月新增": {"人数": 16, "名单": [{"姓名": "《阳光灿烂》", "级别": "合伙"}, {"姓名": "只强（杨靖泽）", "级别": "合伙"}, {"姓名": "幸福快乐每一天", "级别": "合伙"}, {"姓名": "张伟A", "级别": "合伙"}, {"姓名": "张晓娜", "级别": "合伙"}, {"姓名": "张磊A", "级别": "合伙"}, {"姓名": "张立卿", "级别": "合伙"}, {"姓名": "星光大道 ×2", "级别": "合伙"}, {"姓名": "朱瑞瑞", "级别": "合伙"}, {"姓名": "朱金金", "级别": "超级"}, {"姓名": "李广涛", "级别": "合伙"}, {"姓名": "杨婷-天使", "级别": "合伙"}, {"姓名": "王琳A", "级别": "合伙"}, {"姓名": "网络海洋", "级别": "合伙"}, {"姓名": "贾家兴旺", "级别": "合伙"}, {"姓名": "静靖妈妈", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "一年内新增": {"人数": 16, "名单": [{"姓名": "《阳光灿烂》", "级别": "合伙"}, {"姓名": "只强（杨靖泽）", "级别": "合伙"}, {"姓名": "幸福快乐每一天", "级别": "合伙"}, {"姓名": "张伟A", "级别": "合伙"}, {"姓名": "张晓娜", "级别": "合伙"}, {"姓名": "张磊A", "级别": "合伙"}, {"姓名": "张立卿", "级别": "合伙"}, {"姓名": "星光大道 ×2", "级别": "合伙"}, {"姓名": "朱瑞瑞", "级别": "合伙"}, {"姓名": "朱金金", "级别": "超级"}, {"姓名": "李广涛", "级别": "合伙"}, {"姓名": "杨婷-天使", "级别": "合伙"}, {"姓名": "王琳A", "级别": "合伙"}, {"姓名": "网络海洋", "级别": "合伙"}, {"姓名": "贾家兴旺", "级别": "合伙"}, {"姓名": "静靖妈妈", "级别": "合伙"}], "注": "历史自2026-12-28起累计, 暂与本日同集"}, "fmt": {"自产每天": "660.7", "自产每年": "241,166.00", "奖励每天": "183.5", "奖励每年": "66,959.64", "合计每天": "844.2", "合计每年": "308,125.64"}}];
+const PWD_NOT_NEEDED = true;
+
+function starPath(cx, cy, r){
+  const q = (r*0.13).toFixed(1);
+  return "M " + cx + " " + (cy-r) + " Q " + (cx+q*1) + " " + (cy-q*1) + " " + (cx+r) + " " + cy +
+         " Q " + (cx+q*1) + " " + (cy+q*1) + " " + cx + " " + (cy+r) +
+         " Q " + (cx-q*1) + " " + (cy+q*1) + " " + (cx-r) + " " + cy +
+         " Q " + (cx-q*1) + " " + (cy-q*1) + " " + cx + " " + (cy-r) + " Z";
+}
+const DEFS = '<defs>' +
+  '<linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">' +
+  '<stop offset="0" stop-color="#2b2b2b"/><stop offset=".45" stop-color="#171717"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>' +
+  '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5" result="b"/>' +
+  '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+
+function minerPartner(){
+  let blades = "";
+  for(let i=0;i<6;i++){
+    blades += '<path d="M85 62 Q97 74 85 84 Q73 74 85 62 Z" fill="#232323" stroke="#333" stroke-width="1" transform="rotate(' + (i*60) + ' 85 92)"/>';
+  }
+  let vents = "";
+  for(let i=0;i<4;i++){ vents += '<rect x="205" y="' + (128+i*0) + '" width="0" height="0"/>'; }
+  return '<svg viewBox="0 0 360 175" role="img" aria-label="合伙矿机">' + DEFS +
+  '<ellipse cx="180" cy="152" rx="150" ry="9" fill="#000"/>' +
+  '<rect x="18" y="42" width="324" height="98" rx="13" fill="url(#bodyG)" stroke="#333" stroke-width="1.2"/>' +
+  '<rect x="18" y="42" width="324" height="10" rx="5" fill="#ffffff" opacity="0.05"/>' +
+  '<circle cx="85" cy="91" r="34" fill="#080808" stroke="#3a3a3a" stroke-width="1.5"/>' +
+  '<circle cx="85" cy="91" r="27" fill="none" stroke="#262626" stroke-width="1"/>' + blades +
+  '<circle cx="85" cy="91" r="6.5" fill="#1b1b1b" stroke="#3a3a3a"/>' +
+  '<polygon points="200,130 322,130 261,54" fill="#131313" stroke="#2f2f2f" stroke-width="1.2"/>' +
+  '<path d="' + starPath(261, 103, 16) + '" fill="#A4D233" filter="url(#glow)"/>' +
+  '<rect x="150" y="118" width="34" height="3.5" rx="1.75" fill="#262626"/>' +
+  '<rect x="150" y="126" width="34" height="3.5" rx="1.75" fill="#262626"/>' +
+  '<rect x="52" y="140" width="26" height="7" rx="2" fill="#151515"/>' +
+  '<rect x="282" y="140" width="26" height="7" rx="2" fill="#151515"/></svg>';
+}
+function minerSuper(){
+  let slats = "", slats2 = "";
+  for(let i=0;i<3;i++){ slats += '<rect x="66" y="' + (40+i*11) + '" width="108" height="5" rx="2.5" fill="#0c0c0c" stroke="#262626" stroke-width=".6"/>'; }
+  for(let i=0;i<4;i++){ slats2 += '<rect x="66" y="' + (238+i*12) + '" width="108" height="5.5" rx="2.75" fill="#0c0c0c" stroke="#262626" stroke-width=".6"/>'; }
+  return '<svg viewBox="0 0 240 330" role="img" aria-label="超级矿机">' + DEFS +
+  '<ellipse cx="120" cy="314" rx="86" ry="8" fill="#000"/>' +
+  '<rect x="42" y="16" width="156" height="292" rx="11" fill="url(#bodyG)" stroke="#333" stroke-width="1.2"/>' +
+  '<rect x="42" y="16" width="156" height="10" rx="5" fill="#ffffff" opacity="0.05"/>' +
+  '<rect x="176" y="30" width="9" height="264" rx="4" fill="#000" opacity="0.35"/>' + slats +
+  '<polygon points="72,222 168,222 120,118" fill="#131313" stroke="#2f2f2f" stroke-width="1.2"/>' +
+  '<path d="' + starPath(120, 182, 18) + '" fill="#A4D233" filter="url(#glow)"/>' + slats2 +
+  '<rect x="66" y="296" width="108" height="0" fill="none"/></svg>';
+}
+function minerFounder(){
+  let grille = "", slats = "";
+  for(let i=0;i<7;i++){ grille += '<rect x="' + (62+i*15) + '" y="34" width="6" height="52" rx="3" fill="#0c0c0c" stroke="#262626" stroke-width=".6"/>'; }
+  for(let i=0;i<4;i++){ slats += '<rect x="70" y="' + (262+i*13) + '" width="140" height="6" rx="3" fill="#0c0c0c" stroke="#262626" stroke-width=".6"/>'; }
+  return '<svg viewBox="0 0 280 350" role="img" aria-label="创始矿机">' + DEFS +
+  '<ellipse cx="140" cy="334" rx="108" ry="9" fill="#000"/>' +
+  '<rect x="38" y="14" width="204" height="312" rx="12" fill="url(#bodyG)" stroke="#333" stroke-width="1.2"/>' +
+  '<rect x="38" y="14" width="204" height="11" rx="5" fill="#ffffff" opacity="0.05"/>' + grille +
+  '<line x1="212" y1="30" x2="212" y2="310" stroke="#2c2c2c" stroke-width="1.4"/>' +
+  '<rect x="219" y="160" width="5" height="52" rx="2.5" fill="#3d3d3d"/>' +
+  '<circle cx="221" cy="238" r="3.4" fill="#2e2e2e"/>' +
+  '<polygon points="82,248 188,248 135,128" fill="#131313" stroke="#2f2f2f" stroke-width="1.2"/>' +
+  '<path d="' + starPath(135, 205, 21) + '" fill="#A4D233" filter="url(#glow)"/>' + slats + '</svg>';
+}
+
+const $ = id => document.getElementById(id);
+let current = null;
+
+function highestTier(a){
+  if(a["矿机构成"]["创始"]) return "创始";
+  if(a["矿机构成"]["超级"]) return "超级";
+  return "合伙";
+}
+function renderAdd(key){
+  const w = current[key];
+  $("addCount").innerHTML = "新增 <b>" + w["人数"] + "</b> 人";
+  $("addList").innerHTML = w["名单"].map(p =>
+    '<div class="add-row"><span>' + p["姓名"] + '</span><span class="tag' + (p["级别"]==="合伙" ? " p" : "") + '">' + p["级别"] + '</span></div>'
+  ).join("");
+}
+function showMe(a){
+  current = a;
+  $("pName").textContent = a["姓名"];
+  $("pTier").textContent = a["级别"] + "矿机";
+  $("pTeam").textContent = a["团队总人数"].toLocaleString("en-US");
+  $("pAddr").textContent = a["登录地址"];
+  const ht = highestTier(a);
+  $("minerSvg").innerHTML = ht==="创始" ? minerFounder() : (ht==="超级" ? minerSuper() : minerPartner());
+  $("stageCap").textContent = ht + "矿机 · 运行中";
+  $("minerChips").innerHTML = Object.keys(a["矿机构成"]).map(t =>
+    '<span class="chip">' + t + '矿机 <b>×' + a["矿机构成"][t] + '</b></span>').join("") +
+    '<span class="chip">共 <b>' + a["矿机台数"] + '</b> 台</span>';
+  $("selfDay").textContent = a.fmt["自产每天"];
+  $("selfYear").textContent = a.fmt["自产每年"];
+  $("teamDay").textContent = a.fmt["奖励每天"];
+  $("teamYear").textContent = a.fmt["奖励每年"];
+  const tr = a["团队奖励"];
+  $("teamMakeup").textContent = "伞下超级 " + tr["伞下超级台数"] + " 台 · 合伙 " + tr["伞下合伙台数"] + " 台 · 其中直推合伙 " + tr["直推合伙数"] + " 人";
+  $("totDay").textContent = a.fmt["合计每天"];
+  $("totYear").textContent = a.fmt["合计每年"];
+  document.querySelectorAll("#addTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === "本日新增"));
+  renderAdd("本日新增");
+  $("loginView").style.display = "none";
+  $("meView").style.display = "block";
+  window.scrollTo(0, 0);
+}
+function doLogin(){
+  const raw = $("addrInput").value.trim().toLowerCase();
+  const err = $("err");
+  if(!raw){ err.style.display = "block"; err.textContent = "请先输入钱包地址。"; return; }
+  const a = ACCOUNTS.find(x => x["登录地址"].toLowerCase() === raw);
+  if(!a){ err.style.display = "block"; err.textContent = "未找到该地址对应的矿机账户，请核对地址后重试。"; return; }
+  err.style.display = "none";
+  try { sessionStorage.setItem("minerAddr", raw); } catch(e) {}
+  showMe(a);
+}
+$("loginBtn").addEventListener("click", doLogin);
+$("addrInput").addEventListener("keydown", e => { if(e.key === "Enter") doLogin(); });
+$("logoutBtn").addEventListener("click", () => {
+  try { sessionStorage.removeItem("minerAddr"); } catch(e) {}
+  current = null;
+  $("meView").style.display = "none";
+  $("loginView").style.display = "block";
+  $("addrInput").value = "";
+  window.scrollTo(0, 0);
+});
+document.querySelectorAll("#addTabs button").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#addTabs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    renderAdd(b.dataset.k);
+  })
+);
+try {
+  const saved = sessionStorage.getItem("minerAddr");
+  if(saved){
+    const a = ACCOUNTS.find(x => x["登录地址"].toLowerCase() === saved);
+    if(a) showMe(a);
+  }
+} catch(e) {}
+</script>
+</body>
+</html>
