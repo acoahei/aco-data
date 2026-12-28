@@ -276,10 +276,18 @@ document.querySelectorAll("#addTabs button").forEach(b =>
   })
 );
 try {
-  const saved = sessionStorage.getItem("minerAddr");
-  if(saved){
-    const a = ACCOUNTS.find(x => x["登录地址"].toLowerCase() === saved);
-    if(a) showMe(a);
+  const param = new URLSearchParams(window.location.search).get("a");
+  const fromParam = param ? param.trim().toLowerCase() : "";
+  const pa = fromParam ? ACCOUNTS.find(x => x["登录地址"].toLowerCase() === fromParam) : null;
+  if(pa){
+    try { sessionStorage.setItem("minerAddr", fromParam); } catch(e) {}
+    showMe(pa);
+  } else {
+    const saved = sessionStorage.getItem("minerAddr");
+    if(saved){
+      const a = ACCOUNTS.find(x => x["登录地址"].toLowerCase() === saved);
+      if(a) showMe(a);
+    }
   }
 } catch(e) {}
 </script>
