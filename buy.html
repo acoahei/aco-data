@@ -66,18 +66,18 @@
       <span class="bt">ACO 矿机</span>
       <span class="bs">购买矿机</span>
     </div>
-    <img class="hero" src="assets/ACO_Miner_05_Cover.png" alt="ACO矿机 · 三档产出方案" style="margin-top:14px">
+    <img class="hero" src="assets/miner-lineup.png" alt="ACO 矿机" style="margin-top:14px">
     <div class="pad">
 
       <div class="tier">
-        <img class="timg" src="assets/ACO_Miner_01_Partner.png" alt="合伙人矿机">
+        <img class="timg" src="assets/miner-partner.png" alt="合伙人矿机">
         <div class="row"><span class="k">合伙人矿机</span><span class="v">199<small>U</small></span></div>
         <div class="row"><span class="k">年产</span><span class="v">4,000<small>ACO</small></span></div>
         <button class="btn" data-buy="partner">购买</button>
       </div>
 
       <div class="tier">
-        <img class="timg" src="assets/ACO_Miner_02_Super.png" alt="超级矿机">
+        <img class="timg" src="assets/miner-super.png" alt="超级矿机">
         <div class="row"><span class="k">超级矿机</span><span class="v">1,999<small>U</small></span></div>
         <div class="row"><span class="k">年产</span><span class="v">≈40,181<small>ACO</small></span></div>
         <div class="row"><span class="k">限时赠送<span class="sub2">赠送 ≈3,616 ACO/年</span></span><span class="v"><span class="green">+9%</span></span></div>
@@ -86,7 +86,7 @@
       </div>
 
       <div class="tier">
-        <img class="timg" src="assets/ACO_Miner_03_Founder.png" alt="创始矿机">
+        <img class="timg" src="assets/miner-founder.png" alt="创始矿机">
         <div class="row"><span class="k">创始矿机</span><span class="v">9,999<small>U</small></span></div>
         <div class="row"><span class="k">年产</span><span class="v">≈200,985<small>ACO</small></span></div>
         <div class="row"><span class="k">限时赠送<span class="sub2">赠送 ≈40,197 ACO/年</span></span><span class="v"><span class="green">+20%</span></span></div>
@@ -159,9 +159,9 @@
 </div>
 <script>
 const TIERS = {
-  partner: { name: "合伙人矿机", price: 199,   img: "assets/ACO_Miner_01_Partner.png" },
-  super:   { name: "超级矿机",   price: 1999,  img: "assets/ACO_Miner_02_Super.png" },
-  founder: { name: "创始矿机",   price: 9999,  img: "assets/ACO_Miner_03_Founder.png" }
+  partner: { name: "合伙人矿机", price: 199,   img: "assets/miner-partner.png" },
+  super:   { name: "超级矿机",   price: 1999,  img: "assets/miner-super.png" },
+  founder: { name: "创始矿机",   price: 9999,  img: "assets/miner-founder.png" }
 };
 const ACO_PRICE = 0.05; // 发行价，仅用于 ACO 支付的测算展示，实际以支付时 24 小时均价为准
 const $ = id => document.getElementById(id);
